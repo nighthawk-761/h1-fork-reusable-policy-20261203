@@ -3,8 +3,7 @@ on:
   pull_request:
 permissions:
   contents: read
+  id-token: write
 jobs:
-  baseline:
-    runs-on: ubuntu-24.04
-    steps:
-      - run: echo H1_BASELINE_PR_CALLER
+  call_owner_protected:
+    uses: nighthawk-761/h1-fork-reusable-policy-20261203/.github/workflows/protected.yml@main
